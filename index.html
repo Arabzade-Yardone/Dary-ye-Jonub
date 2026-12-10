@@ -1,0 +1,2505 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ماجراجویی نشانه صاد در دریای جنوب</title>
+
+  <style>
+    /* =====================================================================
+       فونت اختصاصی فراز (Mj_Faraz_0)
+       ===================================================================== */
+    @font-face {
+      font-family: 'Mj_Faraz_0';
+      src: url('https://cdn.jsdelivr.net/gh/rokhafrooz1960-debug/my_fonts/Mj_Faraz_0.TTF') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-main: 'Mj_Faraz_0', Tahoma, sans-serif;
+      --gold: #ffde59;
+      --pink: #ff5ca8;
+      --sea-deep: #082f49;
+    }
+
+    /* محافظت کامل در برابر دانلود تصویر، راست‌کلیک، کشیدن و انتخاب متن */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+    }
+
+    img {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #0369a1 0%, #082f49 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* قاب عمودی 9:16 (تمام‌صفحه در موبایل، وسط‌چین در دسکتاپ) */
+    .game-frame {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      background: #0284c7;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 480px) {
+      .game-frame {
+        aspect-ratio: 9 / 16;
+        height: min(96dvh, 860px);
+        width: auto;
+        border-radius: 30px;
+        border: 4px solid rgba(255, 255, 255, 0.28);
+      }
+    }
+
+    /* لرزش صفحه هنگام خطا یا برخورد به اختاپوس */
+    .game-frame.shake-strong {
+      animation: frameShakeStrong 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .game-frame.shake-soft {
+      animation: frameShakeSoft 0.32s ease both;
+    }
+
+    @keyframes frameShakeStrong {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-10px, -6px) rotate(-1.2deg); }
+      30% { transform: translate(10px, 6px) rotate(1.2deg); }
+      45% { transform: translate(-8px, 4px) rotate(-0.8deg); }
+      60% { transform: translate(7px, -4px) rotate(0.8deg); }
+      75% { transform: translate(-4px, 2px); }
+    }
+
+    @keyframes frameShakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* پس‌زمینه پویا برای هر صفحه */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* لایه حباب‌های رنگی و ستاره‌های چشمک‌زن تشویقی */
+    #fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fx-bubble {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset -4px -4px 10px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(0, 0, 0, 0.14);
+      will-change: transform, opacity;
+    }
+
+    .fx-burst {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: burstPop 0.38s ease-out forwards;
+    }
+
+    @keyframes burstPop {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.95); opacity: 0; }
+    }
+
+    /* ستاره‌های ⭐ چشمک‌زن در ۳ سایز */
+    .fx-star {
+      position: absolute;
+      line-height: 1;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 8px rgba(255, 222, 89, 0.95));
+    }
+
+    .fx-star-inner {
+      display: inline-block;
+      animation: starTwinkle 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      0%   { opacity: 0.35; transform: scale(0.75) rotate(-12deg); filter: drop-shadow(0 0 4px rgba(255, 222, 89, 0.6)); }
+      100% { opacity: 1;    transform: scale(1.22) rotate(12deg);  filter: drop-shadow(0 0 14px rgba(255, 240, 140, 1)); }
+    }
+
+    /* حباب‌های ریزِ پشتِ کوسه */
+    .shark-trail-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.45));
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      z-index: 25;
+      animation: sharkTrailFade 0.85s ease-out forwards;
+    }
+
+    @keyframes sharkTrailFade {
+      0%   { transform: translateY(0) scale(0.6); opacity: 0.9; }
+      100% { transform: translateY(-28px) scale(1.25); opacity: 0; }
+    }
+
+    /* =====================================================================
+       دکمه دایره‌ای قطع و وصل آهنگ پس‌زمینه (گوشه بالا سمت چپ)
+       ===================================================================== */
+    .bgm-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 5px 0 #b45309, 0 8px 18px rgba(0, 0, 0, 0.32);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .bgm-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    .bgm-btn.muted {
+      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
+      box-shadow: 0 5px 0 #334155, 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =====================================================================
+       نشانگر پیشرفت مرواریدی/نقطه‌ای بدون متن (بالا وسط مراحل ۱، ۲، ۳)
+       ===================================================================== */
+    .progress-dots {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(8, 47, 73, 0.36);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .p-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .p-dot.done {
+      background: radial-gradient(circle at 30% 30%, #ffffff, #fde047 65%, #f59e0b 100%);
+      border-color: #fff;
+      box-shadow: 0 0 8px rgba(253, 224, 71, 0.95);
+      transform: scale(1.18);
+    }
+
+    /* =====================================================================
+       ساختار صفحه‌ها
+       ===================================================================== */
+    .screen {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* =====================================================================
+       صفحه شروع اولیه (آزادسازی پخش خودکار صدا و ویدیو در موبایل)
+       ===================================================================== */
+    #screen-tap-start {
+      z-index: 90;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.4), rgba(8, 47, 73, 0.92));
+      gap: 24px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .start-bubble-btn {
+      font-family: var(--font-main);
+      font-size: 28px;
+      color: #fff;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.65), rgba(56, 189, 248, 0.45) 45%, rgba(2, 132, 199, 0.85) 100%);
+      box-shadow: inset -10px -12px 24px rgba(255, 255, 255, 0.4), 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 36px rgba(56, 189, 248, 0.7);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      animation: floatBubble 2.8s ease-in-out infinite;
+    }
+
+    .start-bubble-btn:active {
+      transform: scale(0.94);
+    }
+
+    .start-title {
+      margin: 0;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      line-height: 1.5;
+    }
+
+    .start-title span {
+      color: var(--gold);
+      font-size: 36px;
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* =====================================================================
+       پخش‌کننده تمام‌صفحه ویدیوها (مقدمه، T1، T2، T3)
+       ===================================================================== */
+    #screen-video {
+      z-index: 80;
+      background: #000;
+      justify-content: center;
+    }
+
+    #main-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .skip-video-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 85;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .skip-video-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* دو حباب پایانی روی ویدیوی T3 */
+    .finale-bubbles {
+      position: absolute;
+      bottom: 24px;
+      left: 12px;
+      right: 12px;
+      z-index: 86;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      animation: fadeUpIn 0.6s ease forwards;
+    }
+
+    .finale-bubbles.show {
+      display: flex;
+    }
+
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .finale-bubble-btn {
+      font-family: var(--font-main);
+      font-size: 17px;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: radial-gradient(circle at 28% 25%, rgba(255, 255, 255, 0.55), rgba(14, 165, 233, 0.72) 55%, rgba(3, 105, 161, 0.88) 100%);
+      backdrop-filter: blur(8px);
+      box-shadow: inset -4px -6px 12px rgba(255, 255, 255, 0.38), 0 10px 24px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: floatBubble 3s ease-in-out infinite;
+    }
+
+    .finale-bubble-btn.next-province {
+      background: radial-gradient(circle at 28% 25%, rgba(255, 255, 255, 0.55), rgba(245, 158, 11, 0.78) 55%, rgba(217, 119, 6, 0.92) 100%);
+      animation-delay: 0.45s;
+    }
+
+    .finale-bubble-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* =====================================================================
+       صفحه خانه (HOME) - ۳ حباب شناور در دریا
+       ===================================================================== */
+    #screen-home {
+      justify-content: flex-end;
+    }
+
+    .home-bubbles-area {
+      position: relative;
+      width: 100%;
+      height: 52%;
+      z-index: 20;
+    }
+
+    .stage-bubble {
+      position: absolute;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(125, 211, 252, 0.42) 38%, rgba(2, 132, 199, 0.56) 76%, rgba(255, 222, 89, 0.35) 100%);
+      backdrop-filter: blur(5px);
+      box-shadow:
+        inset -8px -10px 18px rgba(255, 255, 255, 0.48),
+        inset 6px 6px 14px rgba(255, 255, 255, 0.65),
+        0 14px 28px rgba(0, 0, 0, 0.32);
+      color: #fff;
+      font-family: var(--font-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+      animation: bubbleBob 3.6s ease-in-out infinite;
+    }
+
+    .stage-bubble::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      width: 28px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    #bubble-s1 { top: 8%;  right: 8%;  animation-delay: 0s; }
+    #bubble-s2 { top: 18%; left: 8%;   animation-delay: 0.9s; }
+    #bubble-s3 { bottom: 7%; left: 50%; transform: translateX(-50%); animation: bubbleBobCenter 3.8s ease-in-out infinite; }
+
+    @keyframes bubbleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes bubbleBobCenter {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .stage-bubble.locked {
+      pointer-events: none;
+      opacity: 0.56;
+      filter: grayscale(0.55);
+    }
+
+    .stage-bubble.completed {
+      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(110, 231, 183, 0.48) 42%, rgba(5, 150, 105, 0.65) 100%);
+      border-color: #a7f3d0;
+    }
+
+    .stage-bubble.heartbeat {
+      animation: heartbeatBubble 1.15s ease-in-out infinite !important;
+      border-color: #fde047;
+      box-shadow:
+        inset -8px -10px 18px rgba(255, 255, 255, 0.55),
+        0 0 32px rgba(253, 224, 71, 0.95),
+        0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    #bubble-s3.heartbeat {
+      animation: heartbeatBubbleCenter 1.15s ease-in-out infinite !important;
+    }
+
+    @keyframes heartbeatBubble {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.12); }
+      55% { transform: scale(1.02); }
+      75% { transform: scale(1.1); }
+    }
+
+    @keyframes heartbeatBubbleCenter {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      35% { transform: translateX(-50%) scale(1.12); }
+      55% { transform: translateX(-50%) scale(1.02); }
+      75% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .bubble-icon {
+      font-size: 28px;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .bubble-title {
+      font-size: 18px;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .bubble-lock {
+      position: absolute;
+      bottom: 8px;
+      font-size: 16px;
+    }
+
+    /* =====================================================================
+       دکمه‌های کوچک و کم‌متن بالای مراحل (HUD)
+       ===================================================================== */
+    .top-right-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0c4a6e;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-pill-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-pill-btn.replay {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #fff;
+    }
+
+    /* درخشش ضربان‌دار روی دکمه بلندگو هنگام پخش صدای کلمه هدف */
+    .icon-pill-btn.replay.speaking {
+      animation: speakPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.9), 0 5px 14px rgba(0, 0, 0, 0.28); }
+      50%      { transform: scale(1.12); box-shadow: 0 0 0 12px rgba(253, 224, 71, 0), 0 5px 18px rgba(253, 224, 71, 0.7); }
+    }
+
+    /* =====================================================================
+       مرحله ۱: ماهیگیری کلمه‌ها + کوسه
+       ===================================================================== */
+    #s1-hook-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 38;
+      pointer-events: none;
+    }
+
+    .s1-sea-zone {
+      position: absolute;
+      top: 48%;
+      left: 0;
+      right: 0;
+      bottom: 8%;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .swim-fish {
+      position: absolute;
+      width: 118px;
+      cursor: pointer;
+      z-index: 28;
+      will-change: left, top, transform;
+      transition: transform 0.4s ease;
+    }
+
+    .swim-fish img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
+    }
+
+    .s1-sea-zone.shark-mode .swim-fish {
+      transform: scale(0.72);
+    }
+
+    .swim-fish.fish-shake img {
+      animation: fishWrongShake 0.42s ease;
+    }
+
+    @keyframes fishWrongShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-10px, -4px) rotate(-8deg); }
+      40% { transform: translate(10px, 4px) rotate(8deg); }
+      60% { transform: translate(-8px, -3px) rotate(-6deg); }
+      80% { transform: translate(8px, 3px) rotate(6deg); }
+    }
+
+    .shark-el {
+      position: absolute;
+      width: 180px;
+      z-index: 26;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+    }
+
+    .shark-el img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =====================================================================
+       مرحله ۲: راز مروارید و صدف + ردیف صدف‌های حل‌شده زیر قایق
+       ===================================================================== */
+    /* جایگاه دائمی صدف‌های جمع‌آوری‌شده زیر بدنه قایق صیاد */
+    .s2-collected-dock {
+      position: absolute;
+      top: 44.5%;
+      left: 3%;
+      right: 3%;
+      height: 54px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .s2-mini-shell {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: miniShellBob 2.8s ease-in-out infinite;
+    }
+
+    .s2-mini-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    @keyframes miniShellBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50%      { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    /* کلون پرنده صدف نهایی به سمت زیر قایق */
+    .s2-flying-shell {
+      position: fixed;
+      z-index: 75;
+      pointer-events: none;
+      will-change: left, top, width, height, transform;
+      transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .s2-flying-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(253, 224, 71, 0.75));
+    }
+
+    /* ناحیه شنای مرواریدها و صدف‌های فعال (کاملاً زیر ردیف قایق و بدون تداخل) */
+    .s2-sea-area {
+      position: absolute;
+      top: 52%;
+      left: 0;
+      right: 0;
+      bottom: 2%;
+      z-index: 25;
+    }
+
+    /* ظرف هر صدف با ۳ لایه دقیقاً قفل‌شده روی هم و انیمیشن نرم */
+    .s2-shell {
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      z-index: 28;
+      border-radius: 50%;
+      transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .s2-shell.is-open {
+      animation: shellOpenBreathe 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.7));
+    }
+
+    @keyframes shellOpenBreathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.055); }
+    }
+
+    /* هاله طلایی وقتی مروارید کشیده‌شده روی صدف باز قرار می‌گیرد */
+    .s2-shell.drop-hover {
+      transform: scale(1.13) !important;
+      filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)) !important;
+    }
+
+    .s2-shell.solved-pop {
+      animation: shellSolvedPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.95));
+    }
+
+    @keyframes shellSolvedPop {
+      0%   { transform: scale(0.95); }
+      55%  { transform: scale(1.18); }
+      100% { transform: scale(1.06); }
+    }
+
+    .s2-shell.shake {
+      animation: shellWrongShake 0.42s ease;
+    }
+
+    @keyframes shellWrongShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-8px, 0) rotate(-6deg); }
+      50% { transform: translate(8px, 0) rotate(6deg); }
+      75% { transform: translate(-5px, 0) rotate(-4deg); }
+    }
+
+    .s2-shell img.shell-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.38s ease-in-out, transform 0.38s ease-in-out;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.34));
+    }
+
+    .s2-shell img.shell-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ۴ مروارید شناور قابل کشیدن */
+    .s2-pearl {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      cursor: grab;
+      z-index: 36;
+      will-change: left, top, transform;
+    }
+
+    .s2-pearl img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.38));
+    }
+
+    .s2-pearl.dragging {
+      cursor: grabbing;
+      z-index: 60;
+      transition: none;
+    }
+
+    /* =====================================================================
+       مرحله ۳: تیرکمونِ صدف‌ها (جمله موج‌دار بدون کادر + صدف‌ها + اختاپوس)
+       ===================================================================== */
+    .s3-sentence-wave {
+      position: absolute;
+      top: 40.5%;
+      left: 4%;
+      right: 4%;
+      z-index: 36;
+      text-align: center;
+      pointer-events: none;
+      animation: waveFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+
+    .s3-sentence-text {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.75;
+      color: #ffffff;
+      text-shadow:
+        0 2px 0 rgba(8, 47, 73, 0.92),
+        0 4px 12px rgba(8, 47, 73, 0.85),
+        0 0 18px rgba(14, 165, 233, 0.65);
+    }
+
+    .s3-pearl-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      min-width: 58px;
+      height: 44px;
+      padding: 0 12px;
+      margin: 0 4px;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(254, 240, 138, 0.55) 55%, rgba(255, 255, 255, 0.25) 100%);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), inset -4px -4px 10px rgba(255, 255, 255, 0.7);
+      color: #0c4a6e;
+      text-shadow: none;
+      font-size: 20px;
+      animation: pearlGlow 1.6s ease-in-out infinite;
+    }
+
+    .s3-pearl-blank.filled {
+      background: radial-gradient(circle at 30% 25%, #ffffff, #fef08a 60%, #f59e0b 100%);
+      color: #78350f;
+      animation: none;
+    }
+
+    @keyframes pearlGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 255, 255, 0.85); transform: scale(1); }
+      50% { box-shadow: 0 0 26px rgba(253, 224, 71, 1); transform: scale(1.06); }
+    }
+
+    .s3-octopus {
+      position: absolute;
+      top: 52%;
+      left: 20%;
+      width: 96px;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .s3-octopus img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #s3-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 32;
+    }
+
+    /* راهنمای بصری بدون متن برای کشیدن تیرکمون به پایین (فقط بار اول) */
+    .s3-pull-hint {
+      position: absolute;
+      top: 78%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 39;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      font-size: 26px;
+      opacity: 0.9;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+      animation: pullDownHint 1.25s ease-in-out infinite;
+    }
+
+    .s3-pull-hint.show {
+      display: flex;
+    }
+
+    @keyframes pullDownHint {
+      0%   { transform: translate(-50%, 0px); opacity: 0.25; }
+      30%  { opacity: 0.95; }
+      85%  { transform: translate(-50%, 38px); opacity: 0.95; }
+      100% { transform: translate(-50%, 42px); opacity: 0; }
+    }
+
+    .s3-shells-tray {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 42;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .s3-shell-btn {
+      position: relative;
+      width: 114px;
+      height: 78px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .s3-shell-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.38));
+    }
+
+    .s3-shell-word {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-main);
+      font-size: 22px;
+      color: #451a03;
+      margin-top: 8px;
+      text-shadow:
+        -1.5px -1.5px 0 rgba(255, 255, 255, 0.92),
+         1.5px -1.5px 0 rgba(255, 255, 255, 0.92),
+        -1.5px  1.5px 0 rgba(255, 255, 255, 0.92),
+         1.5px  1.5px 0 rgba(255, 255, 255, 0.92),
+         0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .s3-shell-btn.selected {
+      transform: translateY(-9px) scale(1.1);
+      filter: drop-shadow(0 0 14px #fde047);
+    }
+  </style>
+</head>
+<body oncontextmenu="return false">
+
+<div class="game-frame" id="game-frame">
+
+  <!-- پس‌زمینه فعلی -->
+  <img id="stage-bg" class="stage-bg" src="https://s13.uupload.ir/files/arabzade/Jashnvare/Pasckane.jpg" alt="پس‌زمینه" draggable="false" />
+
+  <!-- لایه افکت‌های حباب و ستاره‌های چشمک‌زن -->
+  <div id="fx-layer"></div>
+
+  <!-- دکمه قطع و وصل آهنگ پس‌زمینه (فقط BGM) -->
+  <button class="bgm-btn" id="btn-bgm" title="آهنگ پس‌زمینه">🎵</button>
+
+  <!-- صوت‌های کاملاً مجزا -->
+  <audio id="bgm-audio" loop preload="auto" src="https://v.delgarm.com/mp3/828/2021/05/01/1619863285_O8lP3.mp3"></audio>
+  <audio id="voice-audio" preload="auto"></audio>
+
+  <!-- ================= صفحه ۰: ضربه برای شروع ================= -->
+  <div class="screen active" id="screen-tap-start">
+    <h1 class="start-title">ماجراجویی نشانه <span>«صـ ص»</span><br>در دریای جنوب</h1>
+    <button class="start-bubble-btn" id="btn-tap-start">
+      <span style="font-size:44px;">🌊</span>
+      <span>شروع</span>
+    </button>
+  </div>
+
+  <!-- ================= صفحه پخش ویدیو (مقدمه و T1/T2/T3) ================= -->
+  <div class="screen" id="screen-video">
+    <video id="main-video" playsinline></video>
+    <button class="skip-video-btn" id="btn-skip-video" title="رد کردن">⏭</button>
+
+    <!-- دو حباب پایانی روی ویدیوی T3 -->
+    <div class="finale-bubbles" id="finale-bubbles">
+      <button class="finale-bubble-btn" id="btn-replay-game">🌊 سفر دوباره به دریا</button>
+      <button class="finale-bubble-btn next-province" id="btn-next-province">🗺️ سفر به استان بعدی</button>
+    </div>
+  </div>
+
+  <!-- ================= صفحه خانه (۳ حباب شناور) ================= -->
+  <div class="screen" id="screen-home">
+    <div class="home-bubbles-area">
+      <button class="stage-bubble locked" id="bubble-s1" data-stage="1">
+        <span class="bubble-icon">🎣</span>
+        <span class="bubble-title">ماهیگیری کلمه‌ها</span>
+        <span class="bubble-lock" id="lock-s1">🔒</span>
+      </button>
+
+      <button class="stage-bubble locked" id="bubble-s2" data-stage="2">
+        <span class="bubble-icon">🦪</span>
+        <span class="bubble-title">راز مروارید و صدف</span>
+        <span class="bubble-lock" id="lock-s2">🔒</span>
+      </button>
+
+      <button class="stage-bubble locked" id="bubble-s3" data-stage="3">
+        <span class="bubble-icon">🐙</span>
+        <span class="bubble-title">تیرکمونِ صدف‌ها</span>
+        <span class="bubble-lock" id="lock-s3">🔒</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= مرحله ۱: ماهیگیری کلمه‌ها ================= -->
+  <div class="screen" id="screen-s1">
+    <div class="progress-dots" id="s1-progress"></div>
+    <div class="top-right-controls">
+      <button class="icon-pill-btn replay" id="s1-replay" title="تکرار صدا">🔊</button>
+      <button class="icon-pill-btn" id="s1-home" title="خانه">🏠</button>
+    </div>
+
+    <!-- قلاب و نخ ماهیگیری -->
+    <svg id="s1-hook-svg" viewBox="0 0 1000 1777" preserveAspectRatio="none">
+      <line id="s1-line" x1="250" y1="151" x2="250" y2="151" stroke="#ffffff" stroke-width="5" stroke-dasharray="10 6" opacity="0" />
+      <g id="s1-hook" transform="translate(250, 151)" opacity="0">
+        <path d="M0,0 L0,34 C0,54 -28,54 -28,34 C-28,24 -20,20 -16,24" fill="none" stroke="#ffde59" stroke-width="8" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="8" fill="#ffde59" />
+      </g>
+    </svg>
+
+    <div class="s1-sea-zone" id="s1-sea-zone">
+      <div class="shark-el" id="s1-shark">
+        <img src="https://s31.uupload.ir/files/arabzade/Kose.png" alt="کوسه" draggable="false" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مرحله ۲: راز مروارید و صدف ================= -->
+  <div class="screen" id="screen-s2">
+    <div class="progress-dots" id="s2-progress"></div>
+    <div class="top-right-controls">
+      <button class="icon-pill-btn" id="s2-home" title="خانه">🏠</button>
+    </div>
+
+    <!-- ردیف دائمی صدف‌های حل‌شده زیر قایق صیاد -->
+    <div class="s2-collected-dock" id="s2-collected-dock"></div>
+
+    <!-- ناحیه مرواریدهای شناور و صدف‌های فعال -->
+    <div class="s2-sea-area" id="s2-sea-area"></div>
+  </div>
+
+  <!-- ================= مرحله ۳: تیرکمونِ صدف‌ها ================= -->
+  <div class="screen" id="screen-s3">
+    <div class="progress-dots" id="s3-progress"></div>
+    <div class="top-right-controls">
+      <button class="icon-pill-btn" id="s3-home" title="خانه">🏠</button>
+    </div>
+
+    <!-- جمله موج‌دار بدون کادر روی سطح آب / بدنه قایق -->
+    <div class="s3-sentence-wave">
+      <p class="s3-sentence-text" id="s3-sentence-text"></p>
+    </div>
+
+    <!-- اختاپوس متحرک -->
+    <div class="s3-octopus" id="s3-octopus">
+      <img src="https://s31.uupload.ir/files/arabzade/Hashrpa.gif" alt="اختاپوس" draggable="false" />
+    </div>
+
+    <!-- بوم تیرکمون جلبکی بزرگ روی صندوق -->
+    <canvas id="s3-canvas"></canvas>
+
+    <!-- راهنمای بصری بدون متن برای کشیدن تیرکمون (فقط بار اول) -->
+    <div class="s3-pull-hint" id="s3-pull-hint">
+      <span>👇</span>
+    </div>
+
+    <!-- ۳ صدف انتخابی کلمه‌دار -->
+    <div class="s3-shells-tray" id="s3-shells-tray"></div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   تنظیمات لینک نقشه اصلی استان‌ها (لینک صفحه اصلی جشنواره را اینجا قرار دهید)
+   ========================================================================= */
+const MAIN_MAP_URL = "#";
+
+/* =========================================================================
+   تنظیمات منابع و مراحل بازی
+   ========================================================================= */
+const ASSETS = {
+  videos: {
+    intro: "https://s21.uupload.ir/files/arabzade/Jashnvare/Filmaval.mp4?play",
+    t1:    "https://s21.uupload.ir/files/arabzade/T1.mp4?play",
+    t2:    "https://s21.uupload.ir/files/arabzade/T2.mp4?play",
+    t3:    "https://s21.uupload.ir/files/arabzade/T3.mp4?play"
+  },
+  bg: {
+    home: "https://s13.uupload.ir/files/arabzade/Jashnvare/Pasckane.jpg",
+    s1:   "https://s50.uupload.ir/files/arabzade/Jashnvare/Pasdarya.jpg",
+    s2:   "https://s33.uupload.ir/files/arabzade/Jashnvare/Pasedovom.jpg",
+    s3:   "https://s13.uupload.ir/files/arabzade/Jashnvare/Pasesvom.jpg"
+  },
+  voices: {
+    home: "https://s13.uupload.ir/files/arabzade/Jashnvare/Shroekoli.mp3?play",
+    s1:   "https://s21.uupload.ir/files/arabzade/Jashnvare/Sh-marhle1.mp3?play",
+    s2:   "https://s41.uupload.ir/files/arabzade/Marhal2.mp3?play",
+    s3:   "https://s41.uupload.ir/files/arabzade/Marhale3.mp3?play"
+  },
+  closedShell: "https://s31.uupload.ir/files/arabzade/Sadaf.png",
+  pearls: [
+    { id: "S1",   img: "https://s31.uupload.ir/files/arabzade/S1.png" },
+    { id: "S2",   img: "https://s31.uupload.ir/files/arabzade/S2.png" },
+    { id: "Sin1", img: "https://s31.uupload.ir/files/arabzade/Sin1.png" },
+    { id: "Sin2", img: "https://s31.uupload.ir/files/arabzade/Sin2.png" }
+  ]
+};
+
+// ۱۱ ماهی مرحله ۱ با جهت دقیق شنا (dir: -1 به سمت چپ، +1 به سمت راست)
+const STAGE1_FISH = [
+  { id: 'shast',   dir: -1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Shast.png',   audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Shast.mp3?play' },
+  { id: 'sadaf',   dir: -1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sdaf.png',    audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sadaf.mp3?play' },
+  { id: 'sandogh', dir: -1, img: 'https://s33.uupload.ir/files/arabzade/Jashnvare/Sandogh.png', audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sangogh.mp3?play' },
+  { id: 'sabon',   dir: -1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sabon.png',   audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sabon.mp3?play' },
+  { id: 'fasl',    dir: -1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Fasl.png',    audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Fasl.mp3?play' },
+  { id: 'maghsos', dir:  1, img: 'https://s33.uupload.ir/files/arabzade/Jashnvare/Maghsos.png', audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/مخصوص.mp3?play' },
+  { id: 'saaf',    dir:  1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Saaf.png',    audio: 'https://s41.uupload.ir/files/arabzade/Saaf.mp3?play' },
+  { id: 'saf',     dir:  1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Saf.png',     audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Saf.mp3?play' },
+  { id: 'seda',    dir:  1, img: 'https://s17.uupload.ir/files/arabzade/Jashnvare/Seda.png',    audio: 'https://s31.uupload.ir/files/arabzade/Jashnvare/Sedaa.mp3?play' },
+  { id: 'sefr',    dir:  1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sefr.png',    audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sefr.mp3?play' },
+  { id: 'sorat',   dir:  1, img: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sorat.png',   audio: 'https://s50.uupload.ir/files/arabzade/Jashnvare/Sorat.mp3?play' }
+];
+
+// ۹ صدف مرحله ۲ در ۳ موج ۳تایی (فصل اصلاح شد: باز=فصل۲، نهایی=فصل۱)
+const STAGE2_WAVES = [
+  [
+    { id: 'fasl',    open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/فصل۲.png',    final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/فصل۱.png',    answer: 'S1' },
+    { id: 'sabon',   open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صابون۱.png',  final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صابون۲.png',  answer: 'S1' },
+    { id: 'sadaf',   open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صدف۱.png',    final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صدف۲.png',    answer: 'S1' }
+  ],
+  [
+    { id: 'sandogh', open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صندوق۱.png',  final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صندوق۲.png',  answer: 'S1' },
+    { id: 'sorat',   open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صورت۱.png',   final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صورت۲.png',   answer: 'S1' },
+    { id: 'sefr',    open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صفر۱.png',    final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صفر%20۲.png', answer: 'S1' }
+  ],
+  [
+    { id: 'shast',   open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/شصت۱.png',    final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/شصت۲.png',    answer: 'S1' },
+    { id: 'saaf',    open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صاف۱.png',    final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/صاف۲.png',    answer: 'S1' },
+    { id: 'maghsos', open: 'https://s21.uupload.ir/files/arabzade/Jashnvare/مخصوص۱.png',  final: 'https://s21.uupload.ir/files/arabzade/Jashnvare/مخصوص۲.png',  answer: 'S2' }
+  ]
+];
+
+// ۶ جمله‌ی مرحله ۳
+const STAGE3_SENTENCES = [
+  { before: 'من دست‌هایم را با', after: 'می‌شویم.',           answer: 'صابون',  options: ['صابون', 'صدف', 'صف'] },
+  { before: 'او در کنار دریا',    after: 'صورتی پیدا کرد.',   answer: 'صدف',    options: ['صدف', 'صندوق', 'صاف'] },
+  { before: 'آسمانِ',            after: 'و آبی دریا دیدنی است.', answer: 'صاف', options: ['صاف', 'صف', 'فصل'] },
+  { before: 'خواهرم صابونِ',     after: 'دارد.',             answer: 'مخصوص',  options: ['مخصوص', 'شصت', 'صدا'] },
+  { before: 'بچّه‌ها در مدرسه',  after: 'شدند.',             answer: 'صف',     options: ['صف', 'صفر', 'صاف'] },
+  { before: 'کلید دَرِ',          after: 'را باز می‌کند.',    answer: 'صندوق',  options: ['صندوق', 'صابون', 'صدا'] }
+];
+
+/* =========================================================================
+   پیش‌بارگذاری تمام تصاویر ماهی‌ها و صدف‌ها در پس‌زمینه برای اجرای فوق‌العاده روان
+   ========================================================================= */
+const preloadedImages = [];
+function preloadAllAssets() {
+  const urls = new Set([
+    ASSETS.bg.home, ASSETS.bg.s1, ASSETS.bg.s2, ASSETS.bg.s3,
+    ASSETS.closedShell,
+    ...ASSETS.pearls.map(p => p.img),
+    ...STAGE1_FISH.map(f => f.img)
+  ]);
+  STAGE2_WAVES.flat().forEach(s => {
+    urls.add(s.open);
+    urls.add(s.final);
+  });
+  urls.forEach(src => {
+    const img = new Image();
+    img.src = src;
+    preloadedImages.push(img);
+  });
+}
+preloadAllAssets();
+
+/* =========================================================================
+   جلوگیری از دانلود تصویر و راست‌کلیک + توابع کمکی
+   ========================================================================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
+
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+const vibrate = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (_) {} };
+
+function shakeFrame(strong = false) {
+  const f = document.getElementById('game-frame');
+  f.classList.remove('shake-strong', 'shake-soft');
+  void f.offsetWidth;
+  f.classList.add(strong ? 'shake-strong' : 'shake-soft');
+}
+
+function renderProgressDots(containerId, total, doneCount) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let html = '';
+  for (let i = 0; i < total; i++) {
+    html += `<span class="p-dot${i < doneCount ? ' done' : ''}"></span>`;
+  }
+  el.innerHTML = html;
+}
+
+/* =========================================================================
+   افکت‌های صوتی نرم با Web Audio API
+   ========================================================================= */
+const SFX = (() => {
+  let ctx = null;
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+  function tone(freq, type, dur, vol = 0.13, delay = 0) {
+    ensure();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    g.gain.setValueAtTime(vol, ctx.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + dur);
+  }
+  return {
+    pop()    { tone(520, 'sine', 0.08, 0.12); tone(820, 'sine', 0.07, 0.09, 0.03); },
+    swoosh() { tone(260, 'triangle', 0.13, 0.12); tone(500, 'sine', 0.15, 0.09, 0.05); },
+    splash() { tone(200, 'triangle', 0.15, 0.13); tone(130, 'sine', 0.18, 0.11, 0.06); },
+    boop()   { tone(185, 'sawtooth', 0.13, 0.08); tone(130, 'sawtooth', 0.18, 0.08, 0.09); },
+    chime()  {
+      tone(523.25, 'sine', 0.14, 0.13, 0);
+      tone(659.25, 'sine', 0.14, 0.13, 0.08);
+      tone(783.99, 'sine', 0.24, 0.14, 0.16);
+    }
+  };
+})();
+
+/* =========================================================================
+   مدیریت مستقل آهنگ پس‌زمینه (BGM) و ویس‌ها (Voice)
+   ========================================================================= */
+const bgmAudio = document.getElementById('bgm-audio');
+const voiceAudio = document.getElementById('voice-audio');
+const btnBgm = document.getElementById('btn-bgm');
+
+bgmAudio.volume = 0.25;
+let bgmMuted = false;
+let inVideoMode = false;
+
+function syncBGM() {
+  if (bgmMuted || inVideoMode) {
+    bgmAudio.pause();
+  } else {
+    bgmAudio.volume = 0.25;
+    bgmAudio.play().catch(() => {});
+  }
+}
+
+btnBgm.addEventListener('click', () => {
+  bgmMuted = !bgmMuted;
+  bgmAudio.muted = bgmMuted;
+  btnBgm.classList.toggle('muted', bgmMuted);
+  btnBgm.textContent = bgmMuted ? '🔇' : '🎵';
+  syncBGM();
+});
+
+let voiceTimer = null;
+function stopVoice() {
+  clearTimeout(voiceTimer);
+  voiceAudio.onended = null;
+  voiceAudio.onerror = null;
+  voiceAudio.pause();
+  voiceAudio.currentTime = 0;
+}
+
+function playVoice(url, onDone, fallbackMs = 13000) {
+  stopVoice();
+  let called = false;
+  const finish = () => {
+    if (called) return;
+    called = true;
+    clearTimeout(voiceTimer);
+    voiceAudio.onended = null;
+    voiceAudio.onerror = null;
+    if (onDone) onDone();
+  };
+  if (!url) { setTimeout(finish, 200); return; }
+  voiceAudio.src = url;
+  voiceAudio.onended = finish;
+  voiceAudio.onerror = () => setTimeout(finish, 300);
+  voiceTimer = setTimeout(finish, fallbackMs);
+  voiceAudio.play().catch(() => setTimeout(finish, 400));
+}
+
+/* =========================================================================
+   افکت‌های تشویقی: حباب‌های رنگی + ستاره‌های ⭐ چشمک‌زن در ۳ سایز (معمولی، کوچک، ریز)
+   ========================================================================= */
+function spawnBubblesAndStars(withStars = false, count = 16) {
+  const layer = document.getElementById('fx-layer');
+  const frameH = document.getElementById('game-frame').clientHeight || 760;
+  const surfaceY = frameH * 0.46;
+  const colors = [
+    'rgba(255, 92, 168, 0.78)',
+    'rgba(255, 222, 89, 0.82)',
+    'rgba(56, 189, 248, 0.82)',
+    'rgba(52, 211, 153, 0.82)',
+    'rgba(192, 132, 252, 0.82)'
+  ];
+
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement('div');
+    b.className = 'fx-bubble';
+    const size = 18 + Math.random() * 24;
+    const startX = 10 + Math.random() * 80;
+    const startY = frameH * (0.72 + Math.random() * 0.24);
+    const color = colors[i % colors.length];
+    const dur = 820 + Math.random() * 620;
+    const delay = Math.random() * 320;
+
+    b.style.width = `${size}px`;
+    b.style.height = `${size}px`;
+    b.style.left = `${startX}%`;
+    b.style.top = `${startY}px`;
+    b.style.background = `radial-gradient(circle at 30% 30%, #ffffff, ${color})`;
+    layer.appendChild(b);
+
+    setTimeout(() => {
+      const t0 = performance.now();
+      const drift = (Math.random() - 0.5) * 38;
+      function rise(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const curY = startY + (surfaceY - startY) * p;
+        const curX = Math.sin(p * Math.PI * 3) * 10 + drift * p;
+        b.style.transform = `translate(${curX}px, ${curY - startY}px)`;
+        if (p < 1) {
+          requestAnimationFrame(rise);
+        } else {
+          const burst = document.createElement('div');
+          burst.className = 'fx-burst';
+          burst.style.left = b.style.left;
+          burst.style.top = `${surfaceY}px`;
+          burst.style.borderColor = color;
+          layer.appendChild(burst);
+          if (i % 4 === 0) SFX.pop();
+          b.remove();
+          setTimeout(() => burst.remove(), 400);
+        }
+      }
+      requestAnimationFrame(rise);
+    }, delay);
+  }
+
+  if (withStars) {
+    // فقط ستاره ⭐ در ۳ سایز مجزا: معمولی (24-28px)، کوچک (16-19px) و ریز (10-13px) با چشمک‌زنی واقعی
+    const starCount = 18;
+    for (let j = 0; j < starCount; j++) {
+      const s = document.createElement('div');
+      s.className = 'fx-star';
+
+      const tier = j % 3;
+      const fontSize = tier === 0
+        ? (24 + Math.random() * 4)   // معمولی
+        : tier === 1
+          ? (16 + Math.random() * 3) // کوچک
+          : (10 + Math.random() * 3); // ریز
+
+      const inner = document.createElement('span');
+      inner.className = 'fx-star-inner';
+      inner.textContent = '⭐';
+      inner.style.fontSize = `${fontSize}px`;
+      inner.style.animationDuration = `${0.32 + Math.random() * 0.28}s`;
+      inner.style.animationDelay = `${Math.random() * 0.25}s`;
+      s.appendChild(inner);
+
+      const startX = 12 + Math.random() * 76;
+      const startY = frameH * (0.64 + Math.random() * 0.28);
+      const dur = 1050 + Math.random() * 620;
+      const delay = Math.random() * 280;
+      const driftX = (Math.random() - 0.5) * 44;
+
+      s.style.left = `${startX}%`;
+      s.style.top = `${startY}px`;
+      layer.appendChild(s);
+
+      setTimeout(() => {
+        const t0 = performance.now();
+        function riseStar(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const curX = Math.sin(p * Math.PI * 2.5) * 10 + driftX * p;
+          const curY = -p * (frameH * 0.46);
+          s.style.transform = `translate(${curX}px, ${curY}px)`;
+          s.style.opacity = `${p < 0.72 ? 1 : (1 - p) / 0.28}`;
+          if (p < 1) requestAnimationFrame(riseStar);
+          else s.remove();
+        }
+        requestAnimationFrame(riseStar);
+      }, delay);
+    }
+  }
+}
+
+/* =========================================================================
+   مدیریت صفحات و پخش ویدیوهای تمام‌صفحه
+   ========================================================================= */
+const state = {
+  homeVoicePlayed: false,
+  unlocked: 0,
+  completed: { 1: false, 2: false, 3: false }
+};
+
+function showScreen(id, bgUrl = null) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (bgUrl) document.getElementById('stage-bg').src = bgUrl;
+}
+
+const mainVideo = document.getElementById('main-video');
+const btnSkipVideo = document.getElementById('btn-skip-video');
+const finaleBubbles = document.getElementById('finale-bubbles');
+let onVideoDone = null;
+
+function playFullscreenVideo(url, { isFinale = false, onEnd = null } = {}) {
+  stopVoice();
+  inVideoMode = true;
+  syncBGM();
+
+  showScreen('screen-video');
+  finaleBubbles.classList.remove('show');
+  btnSkipVideo.style.display = isFinale ? 'none' : 'flex';
+  onVideoDone = onEnd;
+
+  mainVideo.src = url;
+  mainVideo.currentTime = 0;
+
+  let finaleShown = false;
+  mainVideo.ontimeupdate = () => {
+    if (isFinale && !finaleShown && mainVideo.duration && mainVideo.currentTime >= mainVideo.duration - 2.5) {
+      finaleShown = true;
+      finaleBubbles.classList.add('show');
+    }
+  };
+
+  mainVideo.onended = () => {
+    if (isFinale) finaleBubbles.classList.add('show');
+    else finishVideo();
+  };
+
+  mainVideo.onerror = () => {
+    if (isFinale) finaleBubbles.classList.add('show');
+    else finishVideo();
+  };
+
+  mainVideo.play().catch(() => {
+    if (isFinale) finaleBubbles.classList.add('show');
+    else finishVideo();
+  });
+}
+
+function finishVideo() {
+  mainVideo.pause();
+  mainVideo.ontimeupdate = null;
+  mainVideo.onended = null;
+  mainVideo.onerror = null;
+  inVideoMode = false;
+  syncBGM();
+  const cb = onVideoDone;
+  onVideoDone = null;
+  if (cb) cb();
+}
+
+btnSkipVideo.addEventListener('click', () => {
+  SFX.pop();
+  finishVideo();
+});
+
+document.getElementById('btn-replay-game').addEventListener('click', () => {
+  SFX.pop();
+  mainVideo.pause();
+  inVideoMode = false;
+  syncBGM();
+  state.completed = { 1: false, 2: false, 3: false };
+  state.unlocked = 1;
+  enterHome(1);
+});
+
+document.getElementById('btn-next-province').addEventListener('click', () => {
+  SFX.pop();
+  if (MAIN_MAP_URL && MAIN_MAP_URL !== '#') {
+    window.location.href = MAIN_MAP_URL;
+  } else {
+    mainVideo.pause();
+    inVideoMode = false;
+    syncBGM();
+    enterHome(0);
+  }
+});
+
+/* =========================================================================
+   صفحه شروع و صفحه خانه (HOME)
+   ========================================================================= */
+document.getElementById('btn-tap-start').addEventListener('click', () => {
+  SFX.pop();
+  playFullscreenVideo(ASSETS.videos.intro, {
+    isFinale: false,
+    onEnd: () => enterHome(0)
+  });
+});
+
+function updateHomeBubbles(heartbeatStage = 0) {
+  [1, 2, 3].forEach(n => {
+    const b = document.getElementById(`bubble-s${n}`);
+    const lock = document.getElementById(`lock-s${n}`);
+    b.classList.remove('locked', 'completed', 'heartbeat');
+
+    if (state.completed[n]) {
+      b.classList.add('completed');
+      lock.textContent = '✅';
+    } else if (n <= state.unlocked) {
+      lock.textContent = '';
+      if (n === heartbeatStage) b.classList.add('heartbeat');
+    } else {
+      b.classList.add('locked');
+      lock.textContent = '🔒';
+    }
+  });
+}
+
+function enterHome(newlyUnlocked = 0) {
+  stopStage1();
+  stopStage2();
+  stopStage3();
+  stopVoice();
+  showScreen('screen-home', ASSETS.bg.home);
+  inVideoMode = false;
+  syncBGM();
+
+  if (!state.homeVoicePlayed) {
+    state.unlocked = 0;
+    updateHomeBubbles(0);
+    playVoice(ASSETS.voices.home, () => {
+      state.homeVoicePlayed = true;
+      state.unlocked = 1;
+      SFX.chime();
+      updateHomeBubbles(1);
+    }, 15000);
+  } else {
+    updateHomeBubbles(newlyUnlocked || state.unlocked);
+  }
+}
+
+document.getElementById('bubble-s1').addEventListener('click', () => {
+  if (state.unlocked >= 1) { SFX.pop(); startStage1(); }
+});
+document.getElementById('bubble-s2').addEventListener('click', () => {
+  if (state.unlocked >= 2) { SFX.pop(); startStage2(); }
+});
+document.getElementById('bubble-s3').addEventListener('click', () => {
+  if (state.unlocked >= 3) { SFX.pop(); startStage3(); }
+});
+
+/* =========================================================================
+   مرحله ۱: ماهیگیری کلمه‌ها + کوسه (با حباب پشت کوسه و درخشش دکمه صدا)
+   ========================================================================= */
+let s1 = {
+  active: false,
+  queue: [],
+  idx: 0,
+  locked: true,
+  fishList: [],
+  rafId: null,
+  sharkActive: false,
+  sharkX: 0,
+  sharkY: 0,
+  sharkDir: 1,
+  sharkTimer: null,
+  lastTrailAt: 0
+};
+
+function startStage1() {
+  showScreen('screen-s1', ASSETS.bg.s1);
+  s1.active = true;
+  s1.queue = shuffle(STAGE1_FISH);
+  s1.idx = 0;
+  s1.locked = true;
+  s1.sharkActive = false;
+  document.getElementById('s1-sea-zone').classList.remove('shark-mode');
+  document.getElementById('s1-replay').classList.remove('speaking');
+  renderProgressDots('s1-progress', STAGE1_FISH.length, 0);
+
+  spawnStage1Wave();
+  startStage1Loop();
+  scheduleShark();
+
+  playVoice(ASSETS.voices.s1, () => {
+    if (!s1.active) return;
+    playStage1TargetWord();
+  }, 15000);
+}
+
+function stopStage1() {
+  s1.active = false;
+  if (s1.rafId) cancelAnimationFrame(s1.rafId);
+  clearTimeout(s1.sharkTimer);
+  document.getElementById('s1-shark').style.display = 'none';
+  document.getElementById('s1-sea-zone').classList.remove('shark-mode');
+  document.getElementById('s1-replay').classList.remove('speaking');
+}
+
+function playStage1TargetWord() {
+  if (!s1.active || s1.idx >= s1.queue.length) return;
+  s1.locked = true;
+  const replayBtn = document.getElementById('s1-replay');
+  replayBtn.classList.add('speaking');
+  const target = s1.queue[s1.idx];
+  playVoice(target.audio, () => {
+    replayBtn.classList.remove('speaking');
+    if (!s1.active) return;
+    s1.locked = false;
+  }, 6500);
+}
+
+function spawnStage1Wave() {
+  const sea = document.getElementById('s1-sea-zone');
+  sea.querySelectorAll('.swim-fish').forEach(el => el.remove());
+  s1.fishList = [];
+  if (s1.idx >= s1.queue.length) return;
+
+  const target = s1.queue[s1.idx];
+  const others = shuffle(STAGE1_FISH.filter(f => f.id !== target.id)).slice(0, 3);
+  const wave = shuffle([target, ...others]);
+
+  const seaW = sea.clientWidth || 400;
+  const seaH = sea.clientHeight || 360;
+  const lanes = [0.05, 0.28, 0.52, 0.74];
+
+  wave.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'swim-fish';
+    el.innerHTML = `<img src="${item.img}" alt="" draggable="false" />`;
+    sea.appendChild(el);
+
+    const fishObj = {
+      item,
+      el,
+      x: Math.random() * (seaW - 110),
+      baseY: lanes[i] * seaH,
+      dir: item.dir,
+      speed: 0.78 + Math.random() * 0.42,
+      phase: Math.random() * Math.PI * 2,
+      paused: false,
+      caught: false
+    };
+
+    el.addEventListener('click', () => onFishTap(fishObj));
+    s1.fishList.push(fishObj);
+  });
+}
+
+function onFishTap(fishObj) {
+  if (!s1.active || s1.locked || fishObj.caught) return;
+  const target = s1.queue[s1.idx];
+
+  if (fishObj.item.id === target.id) {
+    s1.locked = true;
+    fishObj.caught = true;
+    castHookToFish(fishObj, () => {
+      s1.idx++;
+      renderProgressDots('s1-progress', STAGE1_FISH.length, s1.idx);
+      spawnBubblesAndStars(false, 16);
+      SFX.chime();
+      vibrate(55);
+
+      if (s1.idx >= s1.queue.length) {
+        state.completed[1] = true;
+        if (state.unlocked < 2) state.unlocked = 2;
+        stopStage1();
+        setTimeout(() => {
+          playFullscreenVideo(ASSETS.videos.t1, {
+            isFinale: false,
+            onEnd: () => enterHome(2)
+          });
+        }, 700);
+      } else {
+        spawnStage1Wave();
+        playStage1TargetWord();
+      }
+    });
+  } else {
+    SFX.boop();
+    vibrate([110, 50, 110]);
+    shakeFrame(false);
+    fishObj.paused = true;
+    fishObj.el.classList.add('fish-shake');
+    setTimeout(() => {
+      fishObj.el.classList.remove('fish-shake');
+      fishObj.paused = false;
+    }, 520);
+  }
+}
+
+function castHookToFish(fishObj, onDone) {
+  const frameRect = document.getElementById('game-frame').getBoundingClientRect();
+  const fishRect = fishObj.el.getBoundingClientRect();
+
+  const sx = 250;
+  const sy = 151;
+  const tx = ((fishRect.left + fishRect.width / 2 - frameRect.left) / frameRect.width) * 1000;
+  const ty = ((fishRect.top + fishRect.height / 2 - frameRect.top) / frameRect.height) * 1777;
+
+  const line = document.getElementById('s1-line');
+  const hook = document.getElementById('s1-hook');
+  line.setAttribute('x1', sx);
+  line.setAttribute('y1', sy);
+  line.setAttribute('opacity', '1');
+  hook.setAttribute('opacity', '1');
+  SFX.splash();
+
+  const t0 = performance.now();
+  function down(now) {
+    const p = Math.min(1, (now - t0) / 320);
+    const e = 1 - Math.pow(1 - p, 3);
+    const x = sx + (tx - sx) * e;
+    const y = sy + (ty - sy) * e;
+    line.setAttribute('x2', x);
+    line.setAttribute('y2', y);
+    hook.setAttribute('transform', `translate(${x},${y})`);
+    if (p < 1) {
+      requestAnimationFrame(down);
+    } else {
+      SFX.swoosh();
+      const t1 = performance.now();
+      const startTop = fishObj.el.offsetTop;
+      function up(now2) {
+        const p2 = Math.min(1, (now2 - t1) / 440);
+        const x2 = tx + (sx - tx) * p2;
+        const y2 = ty + (sy - ty) * p2;
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        hook.setAttribute('transform', `translate(${x2},${y2})`);
+        fishObj.el.style.top = `${startTop - p2 * 360}px`;
+        fishObj.el.style.opacity = `${1 - p2 * 0.9}`;
+        if (p2 < 1) {
+          requestAnimationFrame(up);
+        } else {
+          line.setAttribute('opacity', '0');
+          hook.setAttribute('opacity', '0');
+          fishObj.el.remove();
+          if (onDone) onDone();
+        }
+      }
+      requestAnimationFrame(up);
+    }
+  }
+  requestAnimationFrame(down);
+}
+
+function scheduleShark() {
+  clearTimeout(s1.sharkTimer);
+  if (!s1.active) return;
+  s1.sharkTimer = setTimeout(() => {
+    if (!s1.active) return;
+    const sea = document.getElementById('s1-sea-zone');
+    const sharkEl = document.getElementById('s1-shark');
+    const seaW = sea.clientWidth || 400;
+    const seaH = sea.clientHeight || 360;
+
+    s1.sharkActive = true;
+    s1.sharkDir = Math.random() > 0.5 ? 1 : -1;
+    s1.sharkX = s1.sharkDir === 1 ? -195 : seaW + 20;
+    s1.sharkY = seaH * (0.2 + Math.random() * 0.4);
+    sharkEl.style.top = `${s1.sharkY}px`;
+    sharkEl.style.transform = s1.sharkDir === 1 ? 'scaleX(-1)' : 'scaleX(1)';
+    sharkEl.style.display = 'block';
+    sea.classList.add('shark-mode');
+  }, 10000 + Math.random() * 5500);
+}
+
+function spawnSharkTrailBubble(sea) {
+  const b = document.createElement('div');
+  b.className = 'shark-trail-bubble';
+  const sz = 7 + Math.random() * 9;
+  const tailX = s1.sharkDir === 1 ? s1.sharkX + 12 : s1.sharkX + 162;
+  const tailY = s1.sharkY + 34 + (Math.random() - 0.5) * 26;
+  b.style.width = `${sz}px`;
+  b.style.height = `${sz}px`;
+  b.style.left = `${tailX}px`;
+  b.style.top = `${tailY}px`;
+  sea.appendChild(b);
+  setTimeout(() => b.remove(), 860);
+}
+
+function startStage1Loop() {
+  const sea = document.getElementById('s1-sea-zone');
+  const sharkEl = document.getElementById('s1-shark');
+
+  function tick(now) {
+    if (!s1.active) return;
+    const seaW = sea.clientWidth || 400;
+    const speedMult = s1.sharkActive ? 2.15 : 1;
+
+    s1.fishList.forEach(f => {
+      if (f.caught || f.paused) return;
+      f.x += f.dir * f.speed * speedMult;
+      if (f.dir === 1 && f.x > seaW + 20) f.x = -130;
+      if (f.dir === -1 && f.x < -130) f.x = seaW + 20;
+
+      const bobY = f.baseY + Math.sin(now * 0.003 + f.phase) * 8;
+      f.el.style.left = `${f.x}px`;
+      f.el.style.top = `${bobY}px`;
+    });
+
+    if (s1.sharkActive) {
+      s1.sharkX += s1.sharkDir * 2.6;
+      sharkEl.style.left = `${s1.sharkX}px`;
+      if (now - s1.lastTrailAt > 150) {
+        s1.lastTrailAt = now;
+        spawnSharkTrailBubble(sea);
+      }
+      if ((s1.sharkDir === 1 && s1.sharkX > seaW + 40) || (s1.sharkDir === -1 && s1.sharkX < -210)) {
+        s1.sharkActive = false;
+        sharkEl.style.display = 'none';
+        sea.classList.remove('shark-mode');
+        scheduleShark();
+      }
+    }
+
+    s1.rafId = requestAnimationFrame(tick);
+  }
+  s1.rafId = requestAnimationFrame(tick);
+}
+
+document.getElementById('s1-replay').addEventListener('click', () => {
+  if (s1.active) playStage1TargetWord();
+});
+document.getElementById('s1-home').addEventListener('click', () => enterHome(0));
+
+/* =========================================================================
+   مرحله ۲: راز مروارید و صدف (waveToken ایمن + پرواز صدف نهایی به زیر قایق)
+   ========================================================================= */
+let s2 = {
+  active: false,
+  locked: true,
+  waveIdx: 0,
+  waveToken: 0,
+  totalSolved: 0,
+  shells: [],
+  pearls: [],
+  timers: [],
+  rafId: null
+};
+
+function startStage2() {
+  showScreen('screen-s2', ASSETS.bg.s2);
+  s2.active = true;
+  s2.locked = true;
+  s2.waveIdx = 0;
+  s2.totalSolved = 0;
+  document.getElementById('s2-collected-dock').innerHTML = '';
+  renderProgressDots('s2-progress', 9, 0);
+
+  buildStage2Wave();
+  startStage2Loop();
+
+  playVoice(ASSETS.voices.s2, () => {
+    if (!s2.active) return;
+    s2.locked = false;
+  }, 15000);
+}
+
+function stopStage2() {
+  s2.active = false;
+  s2.waveToken++;
+  s2.timers.forEach(t => clearTimeout(t));
+  s2.timers = [];
+  if (s2.rafId) cancelAnimationFrame(s2.rafId);
+  document.querySelectorAll('.s2-flying-shell').forEach(el => el.remove());
+}
+
+function buildStage2Wave() {
+  s2.waveToken++;
+  const myToken = s2.waveToken;
+
+  s2.timers.forEach(t => clearTimeout(t));
+  s2.timers = [];
+  s2.shells = [];
+  s2.pearls = [];
+
+  const area = document.getElementById('s2-sea-area');
+  area.innerHTML = '';
+
+  const waveData = STAGE2_WAVES[s2.waveIdx];
+  const areaW = area.clientWidth || 400;
+  const areaH = area.clientHeight || 360;
+
+  // چیدمان کاملاً بدون هم‌پوشانی: مرواریدها در بالا (0..22%) و ۳ صدف در عمق دریا (30..88%)
+  const shellPositions = [
+    { xPct: 0.08, yPct: 0.30 },
+    { xPct: 0.62, yPct: 0.32 },
+    { xPct: 0.35, yPct: 0.63 }
+  ];
+
+  const openStaggers = [250, 900, 1550];
+
+  waveData.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 's2-shell';
+    el.style.left = `${shellPositions[i].xPct * areaW}px`;
+    el.style.top = `${shellPositions[i].yPct * areaH}px`;
+
+    el.innerHTML = `
+      <img class="shell-img img-closed active" src="${ASSETS.closedShell}" alt="" draggable="false" />
+      <img class="shell-img img-open" src="${item.open}" alt="" draggable="false" />
+      <img class="shell-img img-final" src="${item.final}" alt="" draggable="false" />
+    `;
+    area.appendChild(el);
+
+    const shellObj = {
+      item,
+      el,
+      imgClosed: el.querySelector('.img-closed'),
+      imgOpen: el.querySelector('.img-open'),
+      imgFinal: el.querySelector('.img-final'),
+      isOpen: false,
+      solved: false
+    };
+    s2.shells.push(shellObj);
+
+    const t = setTimeout(() => cycleShell(shellObj, myToken), openStaggers[i]);
+    s2.timers.push(t);
+  });
+
+  // ۴ مروارید شناور در نوار بالایی دریا (بالای صدف‌ها و زیر قایق)
+  ASSETS.pearls.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 's2-pearl';
+    el.innerHTML = `<img src="${p.img}" alt="" draggable="false" />`;
+    area.appendChild(el);
+
+    const baseX = ((i + 0.5) / 4) * (areaW - 70) + 4;
+    const baseY = i % 2 === 0 ? 4 : 26;
+    const pObj = {
+      id: p.id,
+      el,
+      baseX,
+      baseY,
+      phase: i * 1.5,
+      dragging: false
+    };
+    attachPearlDrag(pObj);
+    s2.pearls.push(pObj);
+  });
+}
+
+function setShellState(sObj, mode) {
+  sObj.imgClosed.classList.remove('active');
+  sObj.imgOpen.classList.remove('active');
+  sObj.imgFinal.classList.remove('active');
+  sObj.el.classList.remove('is-open', 'drop-hover');
+
+  if (mode === 'closed') {
+    sObj.isOpen = false;
+    sObj.imgClosed.classList.add('active');
+  } else if (mode === 'open') {
+    sObj.isOpen = true;
+    sObj.imgOpen.classList.add('active');
+    sObj.el.classList.add('is-open');
+  } else if (mode === 'final') {
+    sObj.isOpen = true;
+    sObj.solved = true;
+    sObj.imgFinal.classList.add('active');
+    sObj.el.classList.add('solved-pop');
+  }
+}
+
+function cycleShell(sObj, token) {
+  if (!s2.active || s2.waveToken !== token || sObj.solved) return;
+  setShellState(sObj, 'open');
+
+  const t1 = setTimeout(() => {
+    if (!s2.active || s2.waveToken !== token || sObj.solved) return;
+    setShellState(sObj, 'closed');
+
+    const t2 = setTimeout(() => cycleShell(sObj, token), 1300);
+    s2.timers.push(t2);
+  }, 4000);
+  s2.timers.push(t1);
+}
+
+/* انتقال نرم صدف نهایی به زیر قایق صیاد (بدون حذف شدن!) */
+function flyShellToBoatDock(sObj, onLanded) {
+  const dock = document.getElementById('s2-collected-dock');
+  const srcRect = sObj.el.getBoundingClientRect();
+
+  // ایجاد جایگاه جدید زیر قایق (ابتدا نامرئی تا صدف پرنده دقیقاً رویش بنشیند)
+  const slot = document.createElement('div');
+  slot.className = 's2-mini-shell';
+  slot.style.opacity = '0';
+  slot.style.animationDelay = `${(dock.children.length % 4) * 0.35}s`;
+  slot.innerHTML = `<img src="${sObj.item.final}" alt="" draggable="false" />`;
+  dock.appendChild(slot);
+
+  const dstRect = slot.getBoundingClientRect();
+
+  // کلون پرنده از موقعیت دقیق صدف در دریا به سمت زیر قایق
+  const flyer = document.createElement('div');
+  flyer.className = 's2-flying-shell';
+  flyer.style.left = `${srcRect.left}px`;
+  flyer.style.top = `${srcRect.top}px`;
+  flyer.style.width = `${srcRect.width}px`;
+  flyer.style.height = `${srcRect.height}px`;
+  flyer.innerHTML = `<img src="${sObj.item.final}" alt="" draggable="false" />`;
+  document.body.appendChild(flyer);
+
+  // محو شدن صدف اصلی در دریا همزمان با شروع پرواز
+  sObj.el.style.opacity = '0';
+  sObj.el.style.pointerEvents = 'none';
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      flyer.style.left = `${dstRect.left}px`;
+      flyer.style.top = `${dstRect.top}px`;
+      flyer.style.width = `${dstRect.width}px`;
+      flyer.style.height = `${dstRect.height}px`;
+    });
+  });
+
+  setTimeout(() => {
+    flyer.remove();
+    slot.style.opacity = '1';
+    if (onLanded) onLanded();
+  }, 750);
+}
+
+function clearShellHoverHighlights() {
+  s2.shells.forEach(sh => sh.el.classList.remove('drop-hover'));
+}
+
+function attachPearlDrag(pObj) {
+  let sx = 0, sy = 0;
+
+  const resetDrag = () => {
+    pObj.dragging = false;
+    pObj.el.classList.remove('dragging');
+    pObj.el.style.transform = '';
+    clearShellHoverHighlights();
+  };
+
+  pObj.el.addEventListener('pointerdown', e => {
+    if (!s2.active || s2.locked) return;
+    pObj.dragging = true;
+    sx = e.clientX;
+    sy = e.clientY;
+    pObj.el.classList.add('dragging');
+    pObj.el.setPointerCapture(e.pointerId);
+    SFX.pop();
+  });
+
+  pObj.el.addEventListener('pointermove', e => {
+    if (!pObj.dragging) return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    pObj.el.style.transform = `translate(${dx}px, ${dy}px) scale(1.18)`;
+
+    // درخشش طلایی روی صدف باز هنگام عبور مروارید از رویش
+    clearShellHoverHighlights();
+    for (const sObj of s2.shells) {
+      if (sObj.solved || !sObj.isOpen) continue;
+      const r = sObj.el.getBoundingClientRect();
+      if (e.clientX >= r.left - 12 && e.clientX <= r.right + 12 &&
+          e.clientY >= r.top - 12 && e.clientY <= r.bottom + 12) {
+        sObj.el.classList.add('drop-hover');
+        break;
+      }
+    }
+  });
+
+  pObj.el.addEventListener('pointercancel', resetDrag);
+
+  pObj.el.addEventListener('pointerup', e => {
+    if (!pObj.dragging) return;
+    resetDrag();
+
+    for (const sObj of s2.shells) {
+      if (sObj.solved) continue;
+      const r = sObj.el.getBoundingClientRect();
+      if (e.clientX >= r.left - 12 && e.clientX <= r.right + 12 &&
+          e.clientY >= r.top - 12 && e.clientY <= r.bottom + 12) {
+
+        if (sObj.isOpen && pObj.id === sObj.item.answer) {
+          setShellState(sObj, 'final');
+          s2.totalSolved++;
+          renderProgressDots('s2-progress', 9, s2.totalSolved);
+          spawnBubblesAndStars(true, 18);
+          SFX.chime();
+          vibrate([50, 35, 70]);
+
+          const waveDone = s2.shells.every(sh => sh.solved);
+          if (waveDone) s2.locked = true;
+
+          // مکث کوتاه برای خواندن کلمه کامل، سپس پرواز نرم به زیر قایق
+          const holdTimer = setTimeout(() => {
+            if (!s2.active) return;
+            flyShellToBoatDock(sObj, () => {
+              if (!s2.active || !waveDone) return;
+              s2.waveIdx++;
+              if (s2.waveIdx >= STAGE2_WAVES.length) {
+                state.completed[2] = true;
+                if (state.unlocked < 3) state.unlocked = 3;
+                stopStage2();
+                playFullscreenVideo(ASSETS.videos.t2, {
+                  isFinale: false,
+                  onEnd: () => enterHome(3)
+                });
+              } else {
+                buildStage2Wave();
+                s2.locked = false;
+              }
+            });
+          }, 850);
+          s2.timers.push(holdTimer);
+        } else {
+          SFX.boop();
+          vibrate([90, 45, 90]);
+          shakeFrame(false);
+          sObj.el.classList.remove('shake');
+          void sObj.el.offsetWidth;
+          sObj.el.classList.add('shake');
+        }
+        break;
+      }
+    }
+  });
+}
+
+function startStage2Loop() {
+  function tick(now) {
+    if (!s2.active) return;
+    s2.pearls.forEach(p => {
+      if (p.dragging) return;
+      const dx = Math.sin(now * 0.0017 + p.phase) * 14;
+      const dy = Math.cos(now * 0.0023 + p.phase) * 9;
+      p.el.style.left = `${p.baseX + dx}px`;
+      p.el.style.top = `${p.baseY + dy}px`;
+    });
+    s2.rafId = requestAnimationFrame(tick);
+  }
+  s2.rafId = requestAnimationFrame(tick);
+}
+
+document.getElementById('s2-home').addEventListener('click', () => enterHome(0));
+
+/* =========================================================================
+   مرحله ۳: تیرکمونِ صدف‌ها (جلبک بزرگ روی صندوق + جملات موج‌دار + اختاپوس)
+   ========================================================================= */
+const s3ShellImg = new Image();
+s3ShellImg.src = ASSETS.closedShell;
+
+let s3 = {
+  active: false,
+  locked: true,
+  idx: 0,
+  loadedWord: null,
+  pullHintDismissed: false,
+  pulling: false,
+  flying: false,
+  bounced: false,
+  anchorX: 0,
+  anchorY: 0,
+  projX: 0,
+  projY: 0,
+  vx: 0,
+  vy: 0,
+  octX: 40,
+  octDir: 1,
+  rafId: null
+};
+
+function startStage3() {
+  showScreen('screen-s3', ASSETS.bg.s3);
+  s3.active = true;
+  s3.locked = true;
+  s3.idx = 0;
+  s3.pullHintDismissed = false;
+  document.getElementById('s3-pull-hint').classList.remove('show');
+  renderProgressDots('s3-progress', STAGE3_SENTENCES.length, 0);
+
+  resizeStage3Canvas();
+  renderStage3Sentence();
+  startStage3Loop();
+
+  playVoice(ASSETS.voices.s3, () => {
+    if (!s3.active) return;
+    s3.locked = false;
+  }, 15000);
+}
+
+function stopStage3() {
+  s3.active = false;
+  if (s3.rafId) cancelAnimationFrame(s3.rafId);
+  document.getElementById('s3-pull-hint').classList.remove('show');
+}
+
+function resizeStage3Canvas() {
+  const frame = document.getElementById('game-frame');
+  const canvas = document.getElementById('s3-canvas');
+  canvas.width = frame.clientWidth || 420;
+  canvas.height = frame.clientHeight || 760;
+  s3.anchorX = canvas.width * 0.5;
+  s3.anchorY = canvas.height * 0.77;
+  if (!s3.flying && !s3.pulling) {
+    s3.projX = s3.anchorX;
+    s3.projY = s3.anchorY;
+  }
+}
+
+function renderStage3Sentence() {
+  if (s3.idx >= STAGE3_SENTENCES.length) {
+    state.completed[3] = true;
+    stopStage3();
+    playFullscreenVideo(ASSETS.videos.t3, { isFinale: true });
+    return;
+  }
+
+  const item = STAGE3_SENTENCES[s3.idx];
+  document.getElementById('s3-sentence-text').innerHTML =
+    `${item.before} <span class="s3-pearl-blank" id="s3-blank"></span> ${item.after}`;
+
+  s3.loadedWord = null;
+  s3.pulling = false;
+  s3.flying = false;
+  s3.bounced = false;
+  s3.projX = s3.anchorX;
+  s3.projY = s3.anchorY;
+
+  const tray = document.getElementById('s3-shells-tray');
+  tray.innerHTML = '';
+  shuffle(item.options).forEach(word => {
+    const btn = document.createElement('button');
+    btn.className = 's3-shell-btn';
+    btn.innerHTML = `
+      <img src="${ASSETS.closedShell}" alt="" draggable="false" />
+      <span class="s3-shell-word">${word}</span>
+    `;
+    btn.addEventListener('click', () => {
+      if (!s3.active || s3.locked || s3.flying) return;
+      SFX.pop();
+      tray.querySelectorAll('.s3-shell-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      s3.loadedWord = word;
+      s3.projX = s3.anchorX;
+      s3.projY = s3.anchorY;
+
+      if (!s3.pullHintDismissed) {
+        document.getElementById('s3-pull-hint').classList.add('show');
+      }
+    });
+    tray.appendChild(btn);
+  });
+}
+
+(function initSlingshot() {
+  const canvas = document.getElementById('s3-canvas');
+  const getXY = e => {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  canvas.addEventListener('pointerdown', e => {
+    if (!s3.active || s3.locked || s3.flying || !s3.loadedWord) return;
+    const p = getXY(e);
+    if (Math.hypot(p.x - s3.anchorX, p.y - s3.anchorY) < 95) {
+      s3.pulling = true;
+      s3.pullHintDismissed = true;
+      document.getElementById('s3-pull-hint').classList.remove('show');
+      canvas.setPointerCapture(e.pointerId);
+      SFX.pop();
+    }
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!s3.pulling) return;
+    const p = getXY(e);
+    let dx = p.x - s3.anchorX;
+    let dy = p.y - s3.anchorY;
+    if (dy < 10) dy = 10;
+    const maxPull = 86;
+    const d = Math.hypot(dx, dy);
+    if (d > maxPull) {
+      dx = (dx / d) * maxPull;
+      dy = (dy / d) * maxPull;
+    }
+    s3.projX = s3.anchorX + dx;
+    s3.projY = s3.anchorY + dy;
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    if (!s3.pulling) return;
+    s3.pulling = false;
+    s3.projX = s3.anchorX;
+    s3.projY = s3.anchorY;
+  });
+
+  canvas.addEventListener('pointerup', () => {
+    if (!s3.pulling) return;
+    s3.pulling = false;
+    const dx = s3.anchorX - s3.projX;
+    const dy = s3.anchorY - s3.projY;
+    if (Math.hypot(dx, dy) < 18) {
+      s3.projX = s3.anchorX;
+      s3.projY = s3.anchorY;
+      return;
+    }
+    s3.vx = dx * 0.25;
+    s3.vy = dy * 0.285;
+    s3.flying = true;
+    s3.bounced = false;
+    SFX.swoosh();
+  });
+})();
+
+function startStage3Loop() {
+  const canvas = document.getElementById('s3-canvas');
+  const ctx = canvas.getContext('2d');
+  const octEl = document.getElementById('s3-octopus');
+
+  function tick(now) {
+    if (!s3.active) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    s3.octX += s3.octDir * 2.15;
+    if (s3.octX > w - 106) s3.octDir = -1;
+    if (s3.octX < 10) s3.octDir = 1;
+    octEl.style.left = `${s3.octX}px`;
+
+    if (s3.flying) {
+      s3.projX += s3.vx;
+      s3.projY += s3.vy;
+      s3.vy += s3.bounced ? 0.45 : 0.16;
+
+      if (!s3.bounced) {
+        const octCX = s3.octX + 48;
+        const octCY = h * 0.52 + 46;
+        if (Math.hypot(s3.projX - octCX, s3.projY - octCY) < 52) {
+          s3.bounced = true;
+          s3.vx = (Math.random() - 0.5) * 6;
+          s3.vy = 9.5;
+          shakeFrame(true);
+          vibrate([140, 60, 140]);
+          SFX.boop();
+        }
+      }
+
+      if (!s3.bounced && s3.projY <= h * 0.44) {
+        s3.flying = false;
+        const item = STAGE3_SENTENCES[s3.idx];
+        if (s3.loadedWord === item.answer) {
+          const blank = document.getElementById('s3-blank');
+          blank.textContent = item.answer;
+          blank.classList.add('filled');
+          spawnBubblesAndStars(true, 18);
+          SFX.chime();
+          vibrate([60, 40, 80]);
+          s3.idx++;
+          renderProgressDots('s3-progress', STAGE3_SENTENCES.length, s3.idx);
+          setTimeout(renderStage3Sentence, 1150);
+        } else {
+          SFX.boop();
+          vibrate(70);
+          shakeFrame(false);
+          s3.projX = s3.anchorX;
+          s3.projY = s3.anchorY;
+        }
+      }
+
+      if (s3.projY > h + 40 || s3.projX < -50 || s3.projX > w + 50) {
+        s3.flying = false;
+        s3.bounced = false;
+        s3.projX = s3.anchorX;
+        s3.projY = s3.anchorY;
+      }
+    }
+
+    if (s3.pulling) {
+      const dx = s3.anchorX - s3.projX;
+      const dy = s3.anchorY - s3.projY;
+      let px = s3.projX, py = s3.projY;
+      let pvx = dx * 0.25, pvy = dy * 0.285;
+      ctx.fillStyle = 'rgba(255, 222, 89, 0.95)';
+      for (let i = 0; i < 15; i++) {
+        px += pvx * 2;
+        py += pvy * 2;
+        pvy += 0.32;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(2.5, 6 - i * 0.24), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const ax = s3.anchorX;
+    const ay = s3.anchorY;
+    const sway = Math.sin(now * 0.003) * 4;
+    const leftX = ax - 58 + sway;
+    const rightX = ax + 58 + sway;
+    const forkY = ay - 16;
+
+    ctx.strokeStyle = '#86efac';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(leftX, forkY);
+    ctx.lineTo(s3.pulling ? s3.projX : ax, s3.pulling ? s3.projY : ay);
+    ctx.lineTo(rightX, forkY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#047857';
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(ax, h * 0.92);
+    ctx.quadraticCurveTo(ax - 24, ay + 36, leftX, forkY);
+    ctx.moveTo(ax, h * 0.92);
+    ctx.quadraticCurveTo(ax + 24, ay + 36, rightX, forkY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(ax, h * 0.92);
+    ctx.quadraticCurveTo(ax - 24, ay + 36, leftX, forkY);
+    ctx.moveTo(ax, h * 0.92);
+    ctx.quadraticCurveTo(ax + 24, ay + 36, rightX, forkY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#34d399';
+    [-1, 1].forEach(side => {
+      ctx.beginPath();
+      ctx.ellipse(ax + side * 48 + sway, ay + 12, 15, 7, side * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (s3.loadedWord) {
+      ctx.save();
+      ctx.translate(s3.projX, s3.projY);
+      if (s3ShellImg.complete && s3ShellImg.naturalWidth > 0) {
+        ctx.drawImage(s3ShellImg, -48, -34, 96, 68);
+      }
+      ctx.font = '22px Mj_Faraz_0, Tahoma';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.strokeText(s3.loadedWord, 0, 5);
+      ctx.fillStyle = '#451a03';
+      ctx.fillText(s3.loadedWord, 0, 5);
+      ctx.restore();
+    }
+
+    s3.rafId = requestAnimationFrame(tick);
+  }
+  s3.rafId = requestAnimationFrame(tick);
+}
+
+document.getElementById('s3-home').addEventListener('click', () => enterHome(0));
+
+window.addEventListener('resize', () => {
+  if (s3.active) resizeStage3Canvas();
+});
+</script>
+</body>
+</html>
